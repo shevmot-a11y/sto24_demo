@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СТО 24 (Симферополь) — 2 варианта нового сайта для просмотра</title>
+  <meta name="description" content="Демонстрация двух вариантов современного сайта для автотехцентра СТО 24 на ул. Объездная, 13 в Симферополе.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bar-h: 58px;
+      --bg: #0a0c10;
+      --surface: #141923;
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #ff6b1a;
+      --accent-hover: #ff823d;
+      --text: #f8fafc;
+      --muted: #9aa3b2;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .switcher-bar {
+      height: var(--bar-h);
+      background: rgba(10, 12, 16, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .switcher-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .switcher-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .switcher-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .switcher-title span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .switcher-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 107, 26, 0.35);
+    }
+
+    .switcher-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .open-direct {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .open-direct:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .frame-wrap {
+      width: 100%;
+      height: calc(100% - var(--bar-h));
+      position: relative;
+      background: #090b0f;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 760px) {
+      :root { --bar-h: 54px; }
+      .switcher-bar { padding: 0 10px; gap: 8px; }
+      .switcher-title span { display: none; }
+      .tab-btn { padding: 7px 12px; font-size: 12.5px; }
+      .open-direct-label { display: none; }
+      .open-direct { padding: 7px 10px; }
+    }
+
+    @media (max-width: 460px) {
+      .switcher-brand { display: none; }
+      .switcher-bar { justify-content: space-between; }
+      .switcher-tabs { flex: 1; }
+      .tab-btn { flex: 1; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="switcher-bar">
+    <div class="switcher-brand">
+      <span class="switcher-dot"></span>
+      <div class="switcher-title">СТО 24 <span>· 2 варианта сайта</span></div>
+    </div>
+
+    <div class="switcher-tabs" role="tablist" aria-label="Выбор версии сайта">
+      <button type="button" class="tab-btn active" id="btnV1" data-version="v1" role="tab" aria-selected="true">Вариант 1</button>
+      <button type="button" class="tab-btn" id="btnV2" data-version="v2" role="tab" aria-selected="false">Вариант 2</button>
+    </div>
+
+    <div class="switcher-actions">
+      <a href="v1/index.html" target="_blank" rel="noopener" class="open-direct" id="openDirectLink" title="Открыть выбранный вариант на отдельной вкладке">
+        <span class="open-direct-label">Во весь экран</span> ↗
+      </a>
+    </div>
+  </header>
+
+  <main class="frame-wrap">
+    <iframe id="previewFrame" src="v1/index.html" title="Предпросмотр сайта СТО 24"></iframe>
+  </main>
+
+  <script>
+    (function () {
+      const frame = document.getElementById('previewFrame');
+      const directLink = document.getElementById('openDirectLink');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      const routes = {
+        v1: 'v1/index.html',
+        v2: 'v2/index.html'
+      };
+
+      function setVersion(ver, pushUrl) {
+        const key = ver === 'v2' ? 'v2' : 'v1';
+        frame.src = routes[key];
+        directLink.href = routes[key];
+
+        buttons.forEach((btn) => {
+          const isActive = btn.dataset.version === key;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+
+        if (pushUrl && window.history && window.history.replaceState) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('v', key === 'v2' ? '2' : '1');
+          window.history.replaceState(null, '', url.toString());
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => setVersion(btn.dataset.version, true));
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('v') === '2') {
+        setVersion('v2', false);
+      }
+    })();
+  </script>
+</body>
+</html>
